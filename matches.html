@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matchs - Raja Club Athletic</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header id="main-header">
+    <div class="top-bar">
+      <a class="tickets-link" href="tickets.html"><i class="fas fa-ticket-alt"></i> Obtenez votre ticket</a>
+      <div class="right-top">
+        <a href="login.html"><i class="fas fa-user"></i> Login</a>
+        <a href="matches.html" class="btn-matches">Prochains matchs</a>
+        <span class="lang">FR</span>
+      </div>
+    </div>
+    <div class="main-header">
+      <a href="index.html" class="logo-link">
+        <div class="logo-placeholder">
+          <span class="logo-icon">🦅</span>
+          <span class="logo-text">RAJA CA</span>
+        </div>
+      </a>
+      <nav id="main-nav">
+        <a href="index.html">Accueil</a>
+        <a href="matches.html" class="active">Matchs</a>
+        <a href="tickets.html">Tickets</a>
+        <a href="shop.html">Boutique</a>
+        <a href="gallery.html">Galerie</a>
+        <a href="login.html">Connexion</a>
+      </nav>
+      <div class="header-actions">
+        <a href="register.html" class="btn-register">S'inscrire</a>
+        <a href="shop.html" class="cart-icon"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="cart-count">0</span></a>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero" style="background-image: url('https://images.pexels.com/photos/35898730/pexels-photo-35898730.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=500&w=1600')">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <h1><i class="fas fa-futbol"></i> Matchs</h1>
+      <p>Programme complet des matchs du Raja Club Athletic</p>
+      <div class="breadcrumb"><a href="index.html">Accueil</a> / <span>Matchs</span></div>
+    </div>
+  </section>
+
+  <!-- FILTER TABS -->
+  <section class="matches-section">
+    <div class="container">
+      <div class="filter-tabs">
+        <button class="filter-btn active" onclick="filterMatches('all')">Tous</button>
+        <button class="filter-btn" onclick="filterMatches('upcoming')">À venir</button>
+        <button class="filter-btn" onclick="filterMatches('past')">Passés</button>
+        <button class="filter-btn" onclick="filterMatches('botola')">Botola Pro</button>
+        <button class="filter-btn" onclick="filterMatches('caf')">CAF</button>
+      </div>
+
+      <div class="matches-list" id="matches-list">
+
+        <!-- LIVE BADGE MATCH -->
+        <div class="match-card live-match" data-type="upcoming botola">
+          <div class="match-card-left">
+            <span class="badge-live"><i class="fas fa-circle"></i> LIVE</span>
+            <div class="match-competition"><i class="fas fa-star"></i> Botola Pro D1</div>
+            <div class="match-date-time">
+              <span><i class="fas fa-calendar"></i> 15 Jan 2025</span>
+              <span><i class="fas fa-clock"></i> 20:00</span>
+            </div>
+            <div class="match-stadium"><i class="fas fa-map-marker-alt"></i> Stade Mohammed V - Casablanca</div>
+          </div>
+          <div class="match-card-center">
+            <div class="match-teams">
+              <div class="team">
+                <div class="team-emblem">🦅</div>
+                <div class="team-name">Raja CA</div>
+              </div>
+              <div class="match-score">
+                <span class="score">-</span>
+                <small>VS</small>
+              </div>
+              <div class="team">
+                <div class="team-emblem">⚽</div>
+                <div class="team-name">Wydad AC</div>
+              </div>
+            </div>
+          </div>
+          <div class="match-card-right">
+            <a href="tickets.html" class="btn-primary btn-sm"><i class="fas fa-ticket-alt"></i> Réserver</a>
+          </div>
+        </div>
+
+        <div class="match-card" data-type="upcoming botola">
+          <div class="match-card-left">
+            <div class="match-competition"><i class="fas fa-star"></i> Botola Pro D1</div>
+            <div class="match-date-time">
+              <span><i class="fas fa-calendar"></i> 22 Jan 2025</span>
+              <span><i class="fas fa-clock"></i> 18:00</span>
+            </div>
+            <div class="match-stadium"><i class="fas fa-map-marker-alt"></i> Stade Mohammed V - Casablanca</div>
+          </div>
+          <div class="match-card-center">
+            <div class="match-teams">
+              <div class="team"><div class="team-emblem">🦅</div><div class="team-name">Raja CA</div></div>
+              <div class="match-score"><span class="score">-</span><small>VS</small></div>
+              <div class="team"><div class="team-emblem">🔴</div><div class="team-name">IRT Tanger</div></div>
+            </div>
+          </div>
+          <div class="match-card-right">
+            <a href="tickets.html" class="btn-primary btn-sm"><i class="fas fa-ticket-alt"></i> Réserver</a>
+          </div>
+        </div>
+
+        <div class="match-card" data-type="upcoming caf">
+          <div class="match-card-left">
+            <div class="match-competition"><i class="fas fa-globe-africa"></i> CAF Champions League</div>
+            <div class="match-date-time">
+              <span><i class="fas fa-calendar"></i> 28 Jan 2025</span>
+              <span><i class="fas fa-clock"></i> 21:00</span>
+            </div>
+            <div class="match-stadium"><i class="fas fa-map-marker-alt"></i> Stade Mohammed V - Casablanca</div>
+          </div>
+          <div class="match-card-center">
+            <div class="match-teams">
+              <div class="team"><div class="team-emblem">🦅</div><div class="team-name">Raja CA</div></div>
+              <div class="match-score"><span class="score">-</span><small>VS</small></div>
+              <div class="team"><div class="team-emblem">⭐</div><div class="team-name">Al Ahly</div></div>
+            </div>
+          </div>
+          <div class="match-card-right">
+            <a href="tickets.html" class="btn-primary btn-sm"><i class="fas fa-ticket-alt"></i> Réserver</a>
+          </div>
+        </div>
+
+        <div class="match-card past-match" data-type="past botola">
+          <div class="match-card-left">
+            <div class="match-competition"><i class="fas fa-star"></i> Botola Pro D1</div>
+            <div class="match-date-time">
+              <span><i class="fas fa-calendar"></i> 10 Jan 2025</span>
+              <span><i class="fas fa-clock"></i> 19:00</span>
+            </div>
+            <div class="match-stadium"><i class="fas fa-map-marker-alt"></i> Stade Mohammed V - Casablanca</div>
+          </div>
+          <div class="match-card-center">
+            <div class="match-teams">
+              <div class="team"><div class="team-emblem">🦅</div><div class="team-name">Raja CA</div></div>
+              <div class="match-score"><span class="score final-score">3 - 1</span><small>FIN</small></div>
+              <div class="team"><div class="team-emblem">🟡</div><div class="team-name">FAR Rabat</div></div>
+            </div>
+          </div>
+          <div class="match-card-right">
+            <span class="badge-win">Victoire</span>
+          </div>
+        </div>
+
+        <div class="match-card past-match" data-type="past caf">
+          <div class="match-card-left">
+            <div class="match-competition"><i class="fas fa-globe-africa"></i> CAF Champions League</div>
+            <div class="match-date-time">
+              <span><i class="fas fa-calendar"></i> 05 Jan 2025</span>
+              <span><i class="fas fa-clock"></i> 20:00</span>
+            </div>
+            <div class="match-stadium"><i class="fas fa-map-marker-alt"></i> Complexe Mohammed VI</div>
+          </div>
+          <div class="match-card-center">
+            <div class="match-teams">
+              <div class="team"><div class="team-emblem">🦅</div><div class="team-name">Raja CA</div></div>
+              <div class="match-score"><span class="score final-score">1 - 1</span><small>FIN</small></div>
+              <div class="team"><div class="team-emblem">🟢</div><div class="team-name">TP Mazembe</div></div>
+            </div>
+          </div>
+          <div class="match-card-right">
+            <span class="badge-draw">Nul</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <div class="footer-logo"><span class="logo-icon">🦅</span><span>RAJA CA</span></div>
+        <p>Le club le plus titré du Maroc. Fierté de Casablanca depuis 1949.</p>
+        <div class="social-links">
+          <a href="https://www.instagram.com/rajaclubathletic" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.youtube.com/@RajaClubAthletic" target="_blank"><i class="fab fa-youtube"></i></a>
+          <a href="https://www.tiktok.com/@rajaclubathletic" target="_blank"><i class="fab fa-tiktok"></i></a>
+          <a href="https://www.facebook.com/RajaClubAthletic" target="_blank"><i class="fab fa-facebook"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="matches.html">Matchs</a></li>
+          <li><a href="tickets.html">Tickets</a></li>
+          <li><a href="shop.html">Boutique</a></li>
+          <li><a href="gallery.html">Galerie</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="contact-info">
+          <p><i class="fas fa-map-marker-alt"></i> Stade Mohammed V, Casablanca</p>
+          <p><i class="fas fa-phone"></i> +212 522 000 000</p>
+          <p><i class="fas fa-envelope"></i> contact@raja.ma</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Raja Club Athletic. Tous droits réservés. 🦅</p>
+    </div>
+  </footer>
+
+  <button id="back-to-top"><i class="fas fa-chevron-up"></i></button>
+  <script src="js/app.js"></script>
+</body>
+</html>

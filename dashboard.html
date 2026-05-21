@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tableau de bord - Raja Club Athletic</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <header id="main-header">
+    <div class="top-bar">
+      <a class="tickets-link" href="tickets.html"><i class="fas fa-ticket-alt"></i> Obtenez votre ticket</a>
+      <div class="right-top">
+        <a href="dashboard.html"><i class="fas fa-user"></i> Mon compte</a>
+        <span class="lang">FR</span>
+      </div>
+    </div>
+    <div class="main-header">
+      <a href="index.html" class="logo-link">
+        <div class="logo-placeholder">
+          <span class="logo-icon">🦅</span>
+          <span class="logo-text">RAJA CA</span>
+        </div>
+      </a>
+      <nav id="main-nav">
+        <a href="index.html">Accueil</a>
+        <a href="matches.html">Matchs</a>
+        <a href="tickets.html">Tickets</a>
+        <a href="shop.html">Boutique</a>
+        <a href="gallery.html">Galerie</a>
+        <a href="login.html">Déconnexion</a>
+      </nav>
+      <div class="header-actions">
+        <a href="shop.html" class="cart-icon"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="cart-count">0</span></a>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <section class="dashboard-section">
+    <div class="container">
+      <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="dashboard-sidebar">
+          <div class="user-profile-card">
+            <div class="user-avatar">🦅</div>
+            <div class="user-name" id="dash-username">Mohamed El Amine</div>
+            <div class="user-badge">Supporter Officiel</div>
+            <div class="user-since">Membre depuis Jan 2025</div>
+          </div>
+          <nav class="dash-nav">
+            <a href="#" class="dash-nav-item active" onclick="showTab('overview')"><i class="fas fa-th-large"></i> Vue d'ensemble</a>
+            <a href="#" class="dash-nav-item" onclick="showTab('tickets')"><i class="fas fa-ticket-alt"></i> Mes Tickets</a>
+            <a href="#" class="dash-nav-item" onclick="showTab('orders')"><i class="fas fa-shopping-bag"></i> Mes Commandes</a>
+            <a href="#" class="dash-nav-item" onclick="showTab('history')"><i class="fas fa-history"></i> Historique</a>
+            <a href="#" class="dash-nav-item" onclick="showTab('profile')"><i class="fas fa-user-cog"></i> Mon Profil</a>
+            <a href="login.html" class="dash-nav-item logout"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
+          </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="dashboard-main">
+
+          <!-- OVERVIEW TAB -->
+          <div class="dash-tab active" id="tab-overview">
+            <div class="dash-welcome">
+              <h2>Bienvenue, <span id="dash-name">Mohamed</span> 👋</h2>
+              <p>Voici un aperçu de votre activité</p>
+            </div>
+            <div class="dash-stats">
+              <div class="dash-stat-card">
+                <div class="dsc-icon green"><i class="fas fa-ticket-alt"></i></div>
+                <div class="dsc-info"><strong>3</strong><span>Tickets achetés</span></div>
+              </div>
+              <div class="dash-stat-card">
+                <div class="dsc-icon blue"><i class="fas fa-shopping-bag"></i></div>
+                <div class="dsc-info"><strong>2</strong><span>Commandes</span></div>
+              </div>
+              <div class="dash-stat-card">
+                <div class="dsc-icon gold"><i class="fas fa-star"></i></div>
+                <div class="dsc-info"><strong>250</strong><span>Points fidélité</span></div>
+              </div>
+              <div class="dash-stat-card">
+                <div class="dsc-icon red"><i class="fas fa-heart"></i></div>
+                <div class="dsc-info"><strong>Raja</strong><span>Mon club ❤️</span></div>
+              </div>
+            </div>
+
+            <div class="dash-next-match">
+              <h3>Prochain match</h3>
+              <div class="dash-match-preview">
+                <div class="dmp-teams">🦅 Raja CA <strong>VS</strong> ⚽ Wydad AC</div>
+                <div class="dmp-info"><i class="fas fa-calendar"></i> 15 Jan 2025 — 20:00 | Stade Mohammed V</div>
+                <a href="tickets.html" class="btn-primary btn-sm">Réserver un ticket</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- TICKETS TAB -->
+          <div class="dash-tab hidden" id="tab-tickets">
+            <h2>Mes Tickets</h2>
+            <div class="dash-tickets-list">
+              <div class="dash-ticket-item">
+                <div class="dt-match">🦅 Raja CA vs ⚽ Wydad AC</div>
+                <div class="dt-info">15 Jan 2025 — Tribune VIP — x2</div>
+                <div class="dt-status confirmed">Confirmé ✅</div>
+                <button class="btn-outline-green btn-sm">Voir ticket</button>
+              </div>
+              <div class="dash-ticket-item">
+                <div class="dt-match">🦅 Raja CA vs 🔴 IRT Tanger</div>
+                <div class="dt-info">22 Jan 2025 — Virage — x1</div>
+                <div class="dt-status confirmed">Confirmé ✅</div>
+                <button class="btn-outline-green btn-sm">Voir ticket</button>
+              </div>
+              <div class="dash-ticket-item past">
+                <div class="dt-match">🦅 Raja CA vs 🟡 FAR Rabat</div>
+                <div class="dt-info">10 Jan 2025 — Standard — x2</div>
+                <div class="dt-status past-badge">Passé</div>
+                <button class="btn-outline-green btn-sm" disabled>Archivé</button>
+              </div>
+            </div>
+            <a href="tickets.html" class="btn-primary"><i class="fas fa-plus"></i> Réserver un ticket</a>
+          </div>
+
+          <!-- ORDERS TAB -->
+          <div class="dash-tab hidden" id="tab-orders">
+            <h2>Mes Commandes</h2>
+            <div class="dash-orders-list">
+              <div class="dash-order-item">
+                <div class="order-header">
+                  <span class="order-id">#CMD-2025-001</span>
+                  <span class="order-date">08 Jan 2025</span>
+                  <span class="order-status shipped">Expédié 🚚</span>
+                </div>
+                <div class="order-products">
+                  <div class="op-item"><span>Maillot Domicile 2024/25</span><span>450 MAD</span></div>
+                  <div class="op-item"><span>Écharpe Raja Officielle</span><span>120 MAD</span></div>
+                </div>
+                <div class="order-total">Total : <strong>570 MAD</strong></div>
+              </div>
+              <div class="dash-order-item">
+                <div class="order-header">
+                  <span class="order-id">#CMD-2025-002</span>
+                  <span class="order-date">12 Jan 2025</span>
+                  <span class="order-status delivered">Livré ✅</span>
+                </div>
+                <div class="order-products">
+                  <div class="op-item"><span>Ballon Officiel Raja</span><span>280 MAD</span></div>
+                </div>
+                <div class="order-total">Total : <strong>280 MAD</strong></div>
+              </div>
+            </div>
+            <a href="shop.html" class="btn-primary"><i class="fas fa-shopping-bag"></i> Continuer mes achats</a>
+          </div>
+
+          <!-- HISTORY TAB -->
+          <div class="dash-tab hidden" id="tab-history">
+            <h2>Historique d'activité</h2>
+            <div class="history-list">
+              <div class="history-item"><div class="hi-icon green"><i class="fas fa-ticket-alt"></i></div><div class="hi-content"><strong>Ticket réservé</strong><p>Raja CA vs Wydad AC — 15 Jan 2025</p><small>Il y a 2 jours</small></div></div>
+              <div class="history-item"><div class="hi-icon blue"><i class="fas fa-shopping-bag"></i></div><div class="hi-content"><strong>Commande passée</strong><p>Maillot + Écharpe Raja — 570 MAD</p><small>Il y a 5 jours</small></div></div>
+              <div class="history-item"><div class="hi-icon gold"><i class="fas fa-user-plus"></i></div><div class="hi-content"><strong>Compte créé</strong><p>Bienvenue dans la famille Raja !</p><small>Il y a 7 jours</small></div></div>
+              <div class="history-item"><div class="hi-icon green"><i class="fas fa-ticket-alt"></i></div><div class="hi-content"><strong>Ticket réservé</strong><p>Raja CA vs FAR Rabat — 10 Jan 2025</p><small>Il y a 8 jours</small></div></div>
+            </div>
+          </div>
+
+          <!-- PROFILE TAB -->
+          <div class="dash-tab hidden" id="tab-profile">
+            <h2>Mon Profil</h2>
+            <div class="profile-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Prénom</label>
+                  <input type="text" value="Mohamed" id="prof-first">
+                </div>
+                <div class="form-group">
+                  <label>Nom</label>
+                  <input type="text" value="El Amine" id="prof-last">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" value="mohamed@raja.ma" id="prof-email">
+              </div>
+              <div class="form-group">
+                <label>Téléphone</label>
+                <input type="tel" value="+212 6XX XXX XXX" id="prof-phone">
+              </div>
+              <div class="form-group">
+                <label>Ville</label>
+                <input type="text" value="Casablanca" id="prof-city">
+              </div>
+              <button class="btn-primary" onclick="saveProfile()"><i class="fas fa-save"></i> Sauvegarder</button>
+            </div>
+          </div>
+
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <div class="footer-logo"><span class="logo-icon">🦅</span><span>RAJA CA</span></div>
+        <p>Le club le plus titré du Maroc. Fierté de Casablanca depuis 1949.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="contact-info">
+          <p><i class="fas fa-envelope"></i> contact@raja.ma</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Raja Club Athletic. Tous droits réservés. 🦅</p></div>
+  </footer>
+
+  <button id="back-to-top"><i class="fas fa-chevron-up"></i></button>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paiement - Raja Club Athletic</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <header id="main-header">
+    <div class="top-bar">
+      <a class="tickets-link" href="tickets.html"><i class="fas fa-ticket-alt"></i> Obtenez votre ticket</a>
+      <div class="right-top">
+        <a href="login.html"><i class="fas fa-user"></i> Login</a>
+        <span class="lang">FR</span>
+      </div>
+    </div>
+    <div class="main-header">
+      <a href="index.html" class="logo-link">
+        <div class="logo-placeholder">
+          <span class="logo-icon">🦅</span>
+          <span class="logo-text">RAJA CA</span>
+        </div>
+      </a>
+      <nav id="main-nav">
+        <a href="index.html">Accueil</a>
+        <a href="matches.html">Matchs</a>
+        <a href="tickets.html">Tickets</a>
+        <a href="shop.html">Boutique</a>
+        <a href="gallery.html">Galerie</a>
+        <a href="login.html">Connexion</a>
+      </nav>
+      <div class="header-actions">
+        <a href="register.html" class="btn-register">S'inscrire</a>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <section class="page-hero short" style="background-image: url('https://images.pexels.com/photos/35898730/pexels-photo-35898730.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=300&w=1600')">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <h1><i class="fas fa-lock"></i> Paiement Sécurisé</h1>
+      <div class="breadcrumb"><a href="index.html">Accueil</a> / <a href="shop.html">Boutique</a> / <span>Paiement</span></div>
+    </div>
+  </section>
+
+  <section class="checkout-section">
+    <div class="container">
+      <div class="checkout-grid" id="checkout-form-section">
+        <div class="checkout-left">
+          <div class="checkout-card">
+            <h3><i class="fas fa-user"></i> Informations personnelles</h3>
+            <div class="form-group">
+              <label>Nom complet *</label>
+              <input type="text" id="co-name" placeholder="Mohamed El Amine">
+            </div>
+            <div class="form-group">
+              <label>Email *</label>
+              <input type="email" id="co-email" placeholder="email@exemple.com">
+            </div>
+            <div class="form-group">
+              <label>Téléphone</label>
+              <input type="tel" id="co-phone" placeholder="+212 6XX XXX XXX">
+            </div>
+          </div>
+
+          <div class="checkout-card">
+            <h3><i class="fas fa-map-marker-alt"></i> Adresse de livraison</h3>
+            <div class="form-group">
+              <label>Adresse *</label>
+              <input type="text" id="co-address" placeholder="123 Rue Hassan II">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Ville *</label>
+                <input type="text" id="co-city" placeholder="Casablanca">
+              </div>
+              <div class="form-group">
+                <label>Code Postal</label>
+                <input type="text" id="co-zip" placeholder="20000">
+              </div>
+            </div>
+          </div>
+
+          <div class="checkout-card">
+            <h3><i class="fas fa-credit-card"></i> Informations de paiement</h3>
+            <div class="payment-methods">
+              <label class="payment-method active"><input type="radio" name="payment" checked> <i class="fas fa-credit-card"></i> Carte bancaire</label>
+              <label class="payment-method"><input type="radio" name="payment"> <i class="fas fa-mobile-alt"></i> Mobile Payment</label>
+            </div>
+            <div class="form-group">
+              <label>Numéro de carte *</label>
+              <div class="card-input">
+                <input type="text" id="co-card" placeholder="4242 4242 4242 4242" maxlength="19" oninput="formatCard(this)">
+                <div class="card-icons">💳</div>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Date d'expiration *</label>
+                <input type="text" id="co-expiry" placeholder="MM/AA" maxlength="5" oninput="formatExpiry(this)">
+              </div>
+              <div class="form-group">
+                <label>CVV *</label>
+                <input type="text" id="co-cvv" placeholder="123" maxlength="3">
+              </div>
+            </div>
+            <div class="secure-badges">
+              <span><i class="fas fa-lock"></i> SSL Sécurisé</span>
+              <span><i class="fas fa-shield-alt"></i> 3D Secure</span>
+              <span><i class="fas fa-check-circle"></i> Paiement simulé</span>
+            </div>
+          </div>
+
+          <button class="btn-primary btn-pay" onclick="processPayment()">
+            <i class="fas fa-lock"></i> Confirmer le paiement
+          </button>
+        </div>
+
+        <div class="checkout-right">
+          <div class="order-summary-card">
+            <h3><i class="fas fa-receipt"></i> Récapitulatif</h3>
+            <div id="checkout-items"></div>
+            <div class="summary-divider"></div>
+            <div class="summary-row"><span>Sous-total</span><strong id="co-subtotal">0 MAD</strong></div>
+            <div class="summary-row"><span>Livraison</span><strong>Gratuite</strong></div>
+            <div class="summary-row total"><span>Total</span><strong id="co-total">0 MAD</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="payment-success hidden" id="payment-success">
+        <div class="success-animation">
+          <div class="success-circle">✅</div>
+        </div>
+        <h2>Paiement réussi !</h2>
+        <p>Merci pour votre commande. Un email de confirmation vous a été envoyé.</p>
+        <div class="order-ref">Référence commande : <strong id="order-ref"></strong></div>
+        <div class="success-actions">
+          <a href="dashboard.html" class="btn-primary">Voir mes commandes</a>
+          <a href="shop.html" class="btn-outline-green">Continuer les achats</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <div class="footer-logo"><span class="logo-icon">🦅</span><span>RAJA CA</span></div>
+        <p>Le club le plus titré du Maroc. Fierté de Casablanca depuis 1949.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="contact-info">
+          <p><i class="fas fa-envelope"></i> contact@raja.ma</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Raja Club Athletic. Tous droits réservés. 🦅</p></div>
+  </footer>
+
+  <button id="back-to-top"><i class="fas fa-chevron-up"></i></button>
+  <script src="js/app.js"></script>
+</body>
+</html>

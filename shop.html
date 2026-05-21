@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boutique - Raja Club Athletic</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <header id="main-header">
+    <div class="top-bar">
+      <a class="tickets-link" href="tickets.html"><i class="fas fa-ticket-alt"></i> Obtenez votre ticket</a>
+      <div class="right-top">
+        <a href="login.html"><i class="fas fa-user"></i> Login</a>
+        <a href="matches.html" class="btn-matches">Prochains matchs</a>
+        <span class="lang">FR</span>
+      </div>
+    </div>
+    <div class="main-header">
+      <a href="index.html" class="logo-link">
+        <div class="logo-placeholder">
+          <span class="logo-icon">🦅</span>
+          <span class="logo-text">RAJA CA</span>
+        </div>
+      </a>
+      <nav id="main-nav">
+        <a href="index.html">Accueil</a>
+        <a href="matches.html">Matchs</a>
+        <a href="tickets.html">Tickets</a>
+        <a href="shop.html" class="active">Boutique</a>
+        <a href="gallery.html">Galerie</a>
+        <a href="login.html">Connexion</a>
+      </nav>
+      <div class="header-actions">
+        <a href="register.html" class="btn-register">S'inscrire</a>
+        <a href="#cart-panel" class="cart-icon" onclick="toggleCart()"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="cart-count">0</span></a>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <section class="page-hero" style="background-image: url('https://images.pexels.com/photos/15986812/pexels-photo-15986812.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=500&w=1600')">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <h1><i class="fas fa-shopping-bag"></i> Boutique Officielle</h1>
+      <p>Les produits officiels du Raja Club Athletic</p>
+      <div class="breadcrumb"><a href="index.html">Accueil</a> / <span>Boutique</span></div>
+    </div>
+  </section>
+
+  <!-- CART PANEL -->
+  <div class="cart-overlay hidden" id="cart-overlay" onclick="toggleCart()"></div>
+  <div class="cart-panel hidden" id="cart-panel">
+    <div class="cart-panel-header">
+      <h3><i class="fas fa-shopping-cart"></i> Mon Panier</h3>
+      <button onclick="toggleCart()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cart-items-list">
+      <div class="cart-empty"><i class="fas fa-shopping-cart"></i><p>Votre panier est vide</p></div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total-row"><span>Total :</span><strong id="cart-total">0 MAD</strong></div>
+      <a href="checkout.html" class="btn-primary" id="checkout-btn"><i class="fas fa-lock"></i> Passer commande</a>
+    </div>
+  </div>
+
+  <section class="shop-section">
+    <div class="container">
+      <!-- FILTER -->
+      <div class="shop-filter">
+        <button class="filter-btn active" onclick="filterProducts('all')">Tous</button>
+        <button class="filter-btn" onclick="filterProducts('maillot')">Maillots</button>
+        <button class="filter-btn" onclick="filterProducts('accessoire')">Accessoires</button>
+        <button class="filter-btn" onclick="filterProducts('ballon')">Ballons</button>
+      </div>
+
+      <div class="products-grid" id="products-grid">
+
+        <div class="product-card-shop" data-category="maillot">
+          <div class="product-badge">Nouveau</div>
+          <div class="product-img-shop" style="background-image: url('https://images.pexels.com/photos/15986812/pexels-photo-15986812.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=400&w=400')"></div>
+          <div class="product-info-shop">
+            <h4>Maillot Domicile 2024/25</h4>
+            <p>Maillot officiel vert avec logo brodé</p>
+            <div class="product-footer">
+              <span class="price">450 MAD</span>
+              <button class="btn-add-cart" onclick="addToCart('Maillot Domicile 2024/25', 450, this)"><i class="fas fa-cart-plus"></i> Ajouter</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card-shop" data-category="maillot">
+          <div class="product-img-shop" style="background-image: url('https://images.pexels.com/photos/20355174/pexels-photo-20355174.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=400&w=400')"></div>
+          <div class="product-info-shop">
+            <h4>Maillot Extérieur 2024/25</h4>
+            <p>Maillot blanc avec détails verts</p>
+            <div class="product-footer">
+              <span class="price">450 MAD</span>
+              <button class="btn-add-cart" onclick="addToCart('Maillot Extérieur 2024/25', 450, this)"><i class="fas fa-cart-plus"></i> Ajouter</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card-shop" data-category="ballon">
+          <div class="product-badge best-seller">Best-seller</div>
+          <div class="product-img-shop" style="background-image: url('https://images.pexels.com/photos/7154760/pexels-photo-7154760.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=400&w=400')"></div>
+          <div class="product-info-shop">
+            <h4>Ballon Officiel Raja</h4>
+            <p>Ballon de match taille 5 aux couleurs du club</p>
+            <div class="product-footer">
+              <span class="price">280 MAD</span>
+              <button class="btn-add-cart" onclick="addToCart('Ballon Officiel Raja', 280, this)"><i class="fas fa-cart-plus"></i> Ajouter</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card-shop" data-category="accessoire">
+          <div class="product-img-shop" style="background-image: url('https://images.pexels.com/photos/31105971/pexels-photo-31105971.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=400&w=400')"></div>
+          <div class="product-info-shop">
+            <h4>Écharpe Raja Officielle</h4>
+            <p>Écharpe vert et blanc brodée RAJA CA</p>
+            <div class="product-footer">
+              <span class="price">120 MAD</span>
+              <button class="btn-add-cart" onclick="addToCart('Écharpe Raja Officielle', 120, this)"><i class="fas fa-cart-plus"></i> Ajouter</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card-shop" data-category="accessoire">
+          <div class="product-img-shop" style="background-image: url('https://images.pexels.com/photos/20254637/pexels-photo-20254637.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=400&w=400')"></div>
+          <div class="product-info-shop">
+            <h4>Casquette Raja</h4>
+            <p>Casquette officielle avec logo du club</p>
+            <div class="product-footer">
+              <span class="price">90 MAD</span>
+              <button class="btn-add-cart" onclick="addToCart('Casquette Raja', 90, this)"><i class="fas fa-cart-plus"></i> Ajouter</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card-shop" data-category="maillot">
+          <div class="product-img-shop" style="background-image: url('https://images.pexels.com/photos/28829501/pexels-photo-28829501.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=400&w=400')"></div>
+          <div class="product-info-shop">
+            <h4>Hoodie Raja Vert</h4>
+            <p>Sweat-shirt officiel à capuche, coton premium</p>
+            <div class="product-footer">
+              <span class="price">320 MAD</span>
+              <button class="btn-add-cart" onclick="addToCart('Hoodie Raja Vert', 320, this)"><i class="fas fa-cart-plus"></i> Ajouter</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <div class="footer-logo"><span class="logo-icon">🦅</span><span>RAJA CA</span></div>
+        <p>Le club le plus titré du Maroc. Fierté de Casablanca depuis 1949.</p>
+        <div class="social-links">
+          <a href="https://www.instagram.com/rajaclubathletic" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.youtube.com/@RajaClubAthletic" target="_blank"><i class="fab fa-youtube"></i></a>
+          <a href="https://www.tiktok.com/@rajaclubathletic" target="_blank"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="contact-info">
+          <p><i class="fas fa-map-marker-alt"></i> Stade Mohammed V, Casablanca</p>
+          <p><i class="fas fa-phone"></i> +212 522 000 000</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Raja Club Athletic. Tous droits réservés. 🦅</p></div>
+  </footer>
+
+  <button id="back-to-top"><i class="fas fa-chevron-up"></i></button>
+  <script src="js/app.js"></script>
+</body>
+</html>

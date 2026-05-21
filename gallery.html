@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galerie - Raja Club Athletic</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <header id="main-header">
+    <div class="top-bar">
+      <a class="tickets-link" href="tickets.html"><i class="fas fa-ticket-alt"></i> Obtenez votre ticket</a>
+      <div class="right-top">
+        <a href="login.html"><i class="fas fa-user"></i> Login</a>
+        <a href="matches.html" class="btn-matches">Prochains matchs</a>
+        <span class="lang">FR</span>
+      </div>
+    </div>
+    <div class="main-header">
+      <a href="index.html" class="logo-link">
+        <div class="logo-placeholder">
+          <span class="logo-icon">🦅</span>
+          <span class="logo-text">RAJA CA</span>
+        </div>
+      </a>
+      <nav id="main-nav">
+        <a href="index.html">Accueil</a>
+        <a href="matches.html">Matchs</a>
+        <a href="tickets.html">Tickets</a>
+        <a href="shop.html">Boutique</a>
+        <a href="gallery.html" class="active">Galerie</a>
+        <a href="login.html">Connexion</a>
+      </nav>
+      <div class="header-actions">
+        <a href="register.html" class="btn-register">S'inscrire</a>
+        <a href="shop.html" class="cart-icon"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="cart-count">0</span></a>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <section class="page-hero" style="background-image: url('https://images.pexels.com/photos/31160055/pexels-photo-31160055.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=500&w=1600')">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <h1><i class="fas fa-images"></i> Galerie</h1>
+      <p>Les plus beaux moments du Raja Club Athletic</p>
+      <div class="breadcrumb"><a href="index.html">Accueil</a> / <span>Galerie</span></div>
+    </div>
+  </section>
+
+  <section class="gallery-section">
+    <div class="container">
+      <div class="gallery-tabs">
+        <button class="filter-btn active" onclick="filterGallery('all')"><i class="fas fa-th"></i> Tout</button>
+        <button class="filter-btn" onclick="filterGallery('match')"><i class="fas fa-futbol"></i> Matchs</button>
+        <button class="filter-btn" onclick="filterGallery('fans')"><i class="fas fa-users"></i> Supporters</button>
+        <button class="filter-btn" onclick="filterGallery('stadium')"><i class="fas fa-building"></i> Stade</button>
+        <button class="filter-btn" onclick="filterGallery('video')"><i class="fas fa-play"></i> Vidéos</button>
+      </div>
+
+      <div class="gallery-grid" id="gallery-grid">
+
+        <div class="gallery-item" data-type="match" onclick="openLightbox(this)">
+          <img src="https://images.pexels.com/photos/20254635/pexels-photo-20254635.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=400&w=600" alt="Match Raja" loading="lazy">
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>Match Raja</span></div>
+        </div>
+
+        <div class="gallery-item large" data-type="stadium" onclick="openLightbox(this)">
+          <img src="https://images.pexels.com/photos/35898730/pexels-photo-35898730.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=500&w=900" alt="Stade Mohammed V" loading="lazy">
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>Stade Mohammed V</span></div>
+        </div>
+
+        <div class="gallery-item" data-type="fans" onclick="openLightbox(this)">
+          <img src="https://images.pexels.com/photos/29804436/pexels-photo-29804436.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=400&w=600" alt="Supporters Raja" loading="lazy">
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>Supporters Raja</span></div>
+        </div>
+
+        <div class="gallery-item" data-type="match" onclick="openLightbox(this)">
+          <img src="https://images.pexels.com/photos/20254633/pexels-photo-20254633.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=400&w=600" alt="Action match" loading="lazy">
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>Action en match</span></div>
+        </div>
+
+        <div class="gallery-item" data-type="fans" onclick="openLightbox(this)">
+          <img src="https://images.pexels.com/photos/31160055/pexels-photo-31160055.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=400&w=600" alt="Ambiance stade" loading="lazy">
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>Ambiance stade</span></div>
+        </div>
+
+        <div class="gallery-item" data-type="stadium" onclick="openLightbox(this)">
+          <img src="https://images.pexels.com/photos/34170124/pexels-photo-34170124.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=400&w=600" alt="Stade moderne" loading="lazy">
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>Stade moderne</span></div>
+        </div>
+
+        <div class="gallery-item large" data-type="match" onclick="openLightbox(this)">
+          <img src="https://images.pexels.com/photos/28829501/pexels-photo-28829501.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=500&w=900" alt="Match en cours" loading="lazy">
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>Match en cours</span></div>
+        </div>
+
+        <div class="gallery-item" data-type="match" onclick="openLightbox(this)">
+          <img src="https://images.pexels.com/photos/16826138/pexels-photo-16826138.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=400&w=600" alt="Match de nuit" loading="lazy">
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>Match de nuit</span></div>
+        </div>
+
+        <div class="gallery-item" data-type="fans" onclick="openLightbox(this)">
+          <img src="https://images.pexels.com/photos/31514425/pexels-photo-31514425.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=400&w=600" alt="Fans en fête" loading="lazy">
+          <div class="gallery-overlay"><i class="fas fa-expand"></i><span>Fans en fête</span></div>
+        </div>
+
+        <!-- VIDEO ITEMS -->
+        <div class="gallery-item video-item" data-type="video">
+          <div class="gallery-video-thumb" style="background-image: url('https://images.pexels.com/photos/35898730/pexels-photo-35898730.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=400&w=600')">
+            <div class="play-btn"><i class="fas fa-play"></i></div>
+            <div class="video-duration">3:45</div>
+          </div>
+          <div class="gallery-overlay"><span>Highlights Raja</span></div>
+        </div>
+
+        <div class="gallery-item video-item" data-type="video">
+          <div class="gallery-video-thumb" style="background-image: url('https://images.pexels.com/photos/29804436/pexels-photo-29804436.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=400&w=600')">
+            <div class="play-btn"><i class="fas fa-play"></i></div>
+            <div class="video-duration">5:12</div>
+          </div>
+          <div class="gallery-overlay"><span>Ambiance supporters</span></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- YOUTUBE SECTION -->
+  <section class="yt-gallery-section">
+    <div class="container">
+      <div class="section-header light">
+        <h2>Vidéos YouTube</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="yt-grid">
+        <div class="yt-card">
+          <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Highlights Raja" allowfullscreen></iframe>
+          <p>Highlights - Raja vs Wydad</p>
+        </div>
+        <div class="yt-card">
+          <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Ambiance stade" allowfullscreen></iframe>
+          <p>Ambiance Stade Mohammed V</p>
+        </div>
+        <div class="yt-card">
+          <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Goals Raja" allowfullscreen></iframe>
+          <p>Les plus beaux buts du Raja</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox hidden" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+    <button class="lightbox-prev" onclick="event.stopPropagation(); prevImage()"><i class="fas fa-chevron-left"></i></button>
+    <img id="lightbox-img" src="" alt="">
+    <button class="lightbox-next" onclick="event.stopPropagation(); nextImage()"><i class="fas fa-chevron-right"></i></button>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <div class="footer-logo"><span class="logo-icon">🦅</span><span>RAJA CA</span></div>
+        <p>Le club le plus titré du Maroc. Fierté de Casablanca depuis 1949.</p>
+        <div class="social-links">
+          <a href="https://www.instagram.com/rajaclubathletic" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.youtube.com/@RajaClubAthletic" target="_blank"><i class="fab fa-youtube"></i></a>
+          <a href="https://www.tiktok.com/@rajaclubathletic" target="_blank"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="contact-info">
+          <p><i class="fas fa-map-marker-alt"></i> Stade Mohammed V, Casablanca</p>
+          <p><i class="fas fa-envelope"></i> contact@raja.ma</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Raja Club Athletic. Tous droits réservés. 🦅</p></div>
+  </footer>
+
+  <button id="back-to-top"><i class="fas fa-chevron-up"></i></button>
+  <script src="js/app.js"></script>
+</body>
+</html>
